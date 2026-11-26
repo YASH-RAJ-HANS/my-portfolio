@@ -19,6 +19,11 @@ const Home = () => {
         <Hero />
       </div>
 
+      {/* Experience Timeline with RetroGrid + SVGs */}
+      <section id="journey">
+        <RetroGridDemo />
+      </section>
+
       {/* Projects Section */}
       <section id="project">
         <div className="relative flex items-center justify-center flex-col w-full mb-16 pt-52 sm:pt-60">
@@ -34,8 +39,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Name Reveal (SVG crystal diff slider) */}
-      <Name />
+
 
       {/* Key Metrics with MagicCard + NumberTicker */}
       <div className="relative flex items-center justify-center flex-col w-full z-[0] mb-8 pt-20">
@@ -66,10 +70,12 @@ const Home = () => {
         <Skills />
       </div>
 
-      {/* Experience Timeline with RetroGrid + SVGs */}
-      <section id="journey">
-        <RetroGridDemo />
-      </section>
+
+
+
+
+      {/* Name Reveal (SVG crystal diff slider) */}
+      <Name />
 
       {/* Education & Achievements */}
       <section id="achievements">

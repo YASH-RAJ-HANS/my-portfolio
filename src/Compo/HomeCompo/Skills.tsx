@@ -65,8 +65,8 @@ const Skills = () => {
       ...cat,
       skills: searchQuery
         ? cat.skills.filter((s) =>
-            s.toLowerCase().includes(searchQuery.toLowerCase())
-          )
+          s.toLowerCase().includes(searchQuery.toLowerCase())
+        )
         : cat.skills,
     }))
     .filter((cat) => cat.skills.length > 0);
@@ -78,31 +78,12 @@ const Skills = () => {
 
   return (
     <div className="flex flex-col w-full items-center justify-center relative pt-24 sm:pt-32">
-      <img
+      {/* <img
         src={Skillsvg}
         alt=""
         className="absolute top-0 opacity-35 z-[0] w-full pointer-events-none"
-      />
+      /> */}
 
-      {/* Interactive 3D Tech Icon Globe + Summary */}
-      <div className="z-[10] w-[82vw] max-md:w-[94vw] mb-12 rounded-3xl border border-zinc-800/80 bg-zinc-900/60 backdrop-blur-md p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-10">
-        <div className="lg:w-5/12 space-y-4 text-center lg:text-left">
-          <span className="inline-block rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1.5 font-mono text-xs text-indigo-300">
-            Interactive 3D Tech Sphere · {totalSkillCount}+ Production Skills
-          </span>
-          <h3 className="text-2xl sm:text-3xl font-bold text-white">
-            Full-Spectrum Engineering Stack
-          </h3>
-          <p className="text-sm text-zinc-400 leading-relaxed max-w-xl">
-            Move your cursor over the 3D tech globe to rotate through the tools,
-            frameworks, databases, and cloud platforms I use to ship
-            low-latency distributed systems.
-          </p>
-        </div>
-        <div className="lg:w-7/12 flex items-center justify-center overflow-visible p-6 sm:p-10 min-h-[360px]">
-          <TagSphere Size={1.2} />
-        </div>
-      </div>
 
       {/* Filter bar */}
       <div className="z-[10] flex flex-wrap items-center justify-center gap-2.5 mb-8 w-[82vw] max-md:w-full px-4">
@@ -126,11 +107,10 @@ const Skills = () => {
 
         <button
           onClick={() => setFilter("all")}
-          className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all duration-300 ${
-            filter === "all"
-              ? "bg-[#5046e6] text-white shadow-md shadow-indigo-500/20"
-              : "bg-zinc-800/90 text-zinc-400 hover:text-white hover:bg-zinc-700"
-          }`}
+          className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all duration-300 ${filter === "all"
+            ? "bg-[#5046e6] text-white shadow-md shadow-indigo-500/20"
+            : "bg-zinc-800/90 text-zinc-400 hover:text-white hover:bg-zinc-700"
+            }`}
         >
           All Domains ({totalSkillCount})
         </button>
@@ -138,11 +118,10 @@ const Skills = () => {
           <button
             key={cat.id}
             onClick={() => setFilter(cat.id)}
-            className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all duration-300 ${
-              filter === cat.id
-                ? "bg-[#5046e6] text-white shadow-md shadow-indigo-500/20"
-                : "bg-zinc-800/90 text-zinc-400 hover:text-white hover:bg-zinc-700"
-            }`}
+            className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all duration-300 ${filter === cat.id
+              ? "bg-[#5046e6] text-white shadow-md shadow-indigo-500/20"
+              : "bg-zinc-800/90 text-zinc-400 hover:text-white hover:bg-zinc-700"
+              }`}
           >
             {cat.shortLabel}
           </button>
@@ -200,6 +179,27 @@ const Skills = () => {
           No skills matched &ldquo;{searchQuery}&rdquo;
         </div>
       )}
+
+      {/* Interactive 3D Tech Icon Globe + Summary */}
+      <div className="z-[10] w-[82vw] max-md:w-[94vw] mb-12 rounded-3xl border border-zinc-800/80 bg-zinc-900/60 backdrop-blur-md p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-10">
+        <div className="lg:w-5/12 space-y-4 text-center lg:text-left">
+          {/* <span className="inline-block rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1.5 font-mono text-xs text-indigo-300">
+            Interactive 3D Tech Sphere · {totalSkillCount}+ Production Skills
+          </span> */}
+          <h3 className="text-2xl sm:text-3xl font-bold text-white">
+            Full-Spectrum Engineering Stack
+          </h3>
+          <p className="text-sm text-zinc-400 leading-relaxed max-w-xl">
+            Move your cursor over the 3D tech globe to rotate through the tools,
+            frameworks, databases, and cloud platforms I use to ship
+            low-latency distributed systems.
+          </p>
+        </div>
+        <div className="lg:w-7/12 flex items-center justify-center overflow-visible p-6 sm:p-10 min-h-[360px]">
+          <TagSphere Size={1.2} />
+        </div>
+      </div>
+
     </div>
   );
 };

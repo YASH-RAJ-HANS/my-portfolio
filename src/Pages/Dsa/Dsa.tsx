@@ -7,19 +7,19 @@ const Dsa = () => {
   const [activeData, setActiveData] = useState(Data_Dsa); // State to manage active dataset
   const [isQuestionsActive] = useState(true); // State to track button toggle
 
-  useEffect(()=>{
+  useEffect(() => {
     if (activeData === Data_Dsa) {
       setActiveData(Other_Data);
     } else {
       setActiveData(Data_Dsa);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[isQuestionsActive])
+  }, [isQuestionsActive])
 
   return (
     <div className="w-full max-md:w-full mt-24 flex flex-col justify-center items-center">
-      <TreeChart />
-      
+      {/* <TreeChart /> */}
+
       {/* Switch Button */}
       {/* <div className="flex space-x-4 mb-6">
         <button
@@ -45,8 +45,8 @@ const Dsa = () => {
       </div> */}
 
       {/* Render DsaContent with the active dataset */}
-      { activeData && <DsaContent DsaData={activeData} />}
-      <DsaContent DsaData={Data_Dsa}/>
+      {/* { activeData && <DsaContent DsaData={activeData} />}
+      <DsaContent DsaData={Data_Dsa}/> */}
 
       {/* Other Components */}
       {/* <RatingGraph /> */}

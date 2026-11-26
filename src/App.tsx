@@ -6,6 +6,7 @@ import { ThemeProvider, useTheme } from "./context/ThemeContext";
 import { ToastProvider } from "./context/ToastContext";
 import Navbar from "./Compo/Navbar";
 import Footer from "./Compo/Footer";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 import Home from "./Pages/Home/Home";
 import Dsa from "./Pages/Dsa/Dsa";
@@ -48,8 +49,22 @@ const App = () => {
             <div className="flex-grow w-[98vw] custom-scroll">
               <Routes>
                 <Route path="/" element={<Home />} />
-                <Route path="/dsa" element={<Dsa />} />
-                <Route path="/tool" element={<ScapperTool />} />
+                <Route
+                  path="/dsa"
+                  element={
+                    <ProtectedRoute path="/dsa">
+                      <Dsa />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/tool"
+                  element={
+                    <ProtectedRoute path="/tool">
+                      <ScapperTool />
+                    </ProtectedRoute>
+                  }
+                />
                 <Route path="/resume" element={<ResumePage />} />
               </Routes>
             </div>
