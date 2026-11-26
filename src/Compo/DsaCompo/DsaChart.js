@@ -397,7 +397,7 @@ const TreeChart = () => {
     // Clear the previous SVG before adding new elements
     d3.select(svgRef.current).selectAll("*").remove();
     d3.select(svgRef.current).node().appendChild(chart);
-  }, [flareData]);
+  }, []);
 
   return (
     <>
@@ -408,7 +408,7 @@ const TreeChart = () => {
         width={1200}
         height="auto"
         className="min-h-[3800px] min-w-[2000px]"
-        style={{ maxWidth: "100%", height: "100%", height: "intrinsic" }}
+        style={{ maxWidth: "100%", height: "intrinsic" }}
         fontFamily="sans-serif"
         fontSize="10"
       />

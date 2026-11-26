@@ -9,7 +9,6 @@ import {
   FaJsSquare,
   FaCss3,
   FaGit,
-  FaDatabase,
   FaJava,
   FaHtml5,
   FaLinux,
@@ -28,7 +27,6 @@ import {
   FaShopify,
 } from "react-icons/fa";
 import {
-  SiTypescript,
   SiPostgresql,
   SiMongodb,
   SiFlask,
@@ -488,8 +486,6 @@ const TagSphere = ({Size}) => {
 
   /* Set item elements and init the main element */
   useEffect(() => {
-    const containerEL = containerRef.current;
-    // console.log(containerEL)
     setItems(
       texts.map((text, index) =>
         createTextItem(
@@ -504,11 +500,13 @@ const TagSphere = ({Size}) => {
       )
     );
     init();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     const animationFrame = requestAnimationFrame(next);
     return () => cancelAnimationFrame(animationFrame);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mouseX, mouseY, active, items, radius]);
 
   return (

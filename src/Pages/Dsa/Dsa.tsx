@@ -1,26 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import LinePlot from '../../Compo/DsaCompo/DsaChart';
 import TreeChart from '../../Compo/DsaCompo/DsaChart';
-import RatingGraph from '../../Compo/DsaCompo/DsaGraph.js';
-import GitHubProfile from '../../Compo/DsaCompo/GitHubProfile';
 import DsaContent from '../../Compo/DsaCompo/DsaContent';
 import { Data_Dsa, Other_Data } from '../../Compo/DsaCompo/Data';
 
 const Dsa = () => {
   const [activeData, setActiveData] = useState(Data_Dsa); // State to manage active dataset
-  const [isQuestionsActive, setIsQuestionsActive] = useState(true); // State to track button toggle
+  const [isQuestionsActive] = useState(true); // State to track button toggle
 
-  // Function to toggle between datasets
-  const toggleData = () => {
-    setIsQuestionsActive(!isQuestionsActive); // Toggle the button state
-  };
   useEffect(()=>{
-    if (activeData==Data_Dsa) {
+    if (activeData === Data_Dsa) {
       setActiveData(Other_Data);
     } else {
       setActiveData(Data_Dsa);
     }
-    console.log(activeData)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   },[isQuestionsActive])
 
   return (

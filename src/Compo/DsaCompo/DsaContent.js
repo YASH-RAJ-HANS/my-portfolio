@@ -3,7 +3,7 @@ import { FaFolder, FaFolderOpen, FaFile, FaSun, FaMoon } from "react-icons/fa";
 
 const Sidebar = ({ data, onFileClick, darkMode }) => {
   const [openFolders, setOpenFolders] = useState([]);
-  const [selectedFile, setSelectedFile] = useState(null);
+  const [, setSelectedFile] = useState(null);
 
   const toggleFolder = (folderName) => {
     setOpenFolders((prev) =>
@@ -107,7 +107,7 @@ const Preview = ({ url, darkMode }) => {
 };
 
 const DsaContent = ({ DsaData }) => {
-  const [data, setData] = useState(DsaData || []);
+  const [data] = useState(DsaData || []);
   const [previewUrl, setPreviewUrl] = useState("");
   const [darkMode, setDarkMode] = useState(true);
 
