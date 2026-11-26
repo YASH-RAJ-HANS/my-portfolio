@@ -1,6 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import TreeChart from '../../Compo/DsaCompo/DsaChart';
-import DsaContent from '../../Compo/DsaCompo/DsaContent';
 import { Data_Dsa, Other_Data } from '../../Compo/DsaCompo/Data';
 
 const Dsa = () => {

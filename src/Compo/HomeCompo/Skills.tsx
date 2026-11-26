@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { PORTFOLIO_CONFIG } from "../../data/portfolio";
-import Skillsvg from "../../app/Skill.svg";
 import BlurFade from "../../@/components/magicui/blur-fade";
 import { MagicCard } from "../../@/components/magicui/magic-card";
 import TagSphere from "./TagSphere";
