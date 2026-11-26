@@ -1,331 +1,218 @@
 import React, { useState } from "react";
 import {
-  FaBitcoin,
-  FaDatabase,
-  FaMobileAlt,
-  FaReact,
-  FaCodeBranch,
   FaGithub,
   FaExternalLinkAlt,
+  FaServer,
+  FaCode,
+  FaLayerGroup,
 } from "react-icons/fa";
-import WaveFooter from "../../app/FooterWave.svg";
-import Pro from "../../app/Project.svg";
-interface Card {
-  title: string;
-  techStack: string[];
-  description: string;
-  image: string;
-  github: string;
-  liveLink: string;
-}
-
-interface TabData {
-  label: string;
-  value: string;
-  icon: JSX.Element;
-  cards: Card[];
-}
+import { PORTFOLIO_CONFIG } from "../../data/portfolio";
+import BlurFade from "../../@/components/magicui/blur-fade";
+import { BorderBeam } from "../../@/components/magicui/border-beam";
 
 const Projects: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<string>("web3");
+  const [activeTab, setActiveTab] = useState<string>("all");
+  const [expandedProject, setExpandedProject] = useState<string | null>(null);
 
-  const data: TabData[] = [
+  const { projects } = PORTFOLIO_CONFIG;
+
+  const tabs = [
+    { label: "All Systems", value: "all", icon: <FaLayerGroup className="mr-2" /> },
     {
-      label: "Web3",
-      value: "web3",
-      icon: <FaBitcoin className="mr-2" />,
-      cards: [
-        {
-          title: "Summer of Bitcoin Contribution",
-          techStack: ["Bitcoin", "Rust", "Cryptography"],
-          description:
-            "Contributed to Bitcoin improvement proposals and worked on protocol enhancements.",
-          image:
-            "https://images.unsplash.com/photo-1620064916958-605375619af8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1493&q=80",
-          github: "https://github.com/your-profile/summer-of-bitcoin",
-          liveLink: "https://live-link.com/bitcoin-project",
-        },
-      ],
+      label: "Full-Stack Platform",
+      value: "Distributed Full-Stack Platform",
+      icon: <FaServer className="mr-2" />,
     },
     {
-      label: "System Design",
-      value: "system-design",
-      icon: <FaDatabase className="mr-2" />,
-      cards: [
-        {
-          title: "System Design Project",
-          techStack: ["Kubernetes", "Microservices", "AWS"],
-          description:
-            "Designed and implemented scalable microservices architecture with Kubernetes.",
-          image:
-            "https://images.unsplash.com/photo-1518623489648-a173ef7824f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2762&q=80",
-          github: "https://github.com/your-profile/system-design",
-          liveLink: "https://live-link.com/system-design-project",
-        },
-      ],
-    },
-    {
-      label: "App",
-      value: "app",
-      icon: <FaMobileAlt className="mr-2" />,
-      cards: [
-        {
-          title: "Android Development Project",
-          techStack: ["Kotlin", "Jetpack Compose", "Firebase"],
-          description:
-            "Developed an Android app with real-time features and cloud integration.",
-          image:
-            "https://images.unsplash.com/photo-1518623489648-a173ef7824f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2762&q=80",
-          github: "https://github.com/your-profile/android-project",
-          liveLink: "https://live-link.com/android-project",
-        },
-      ],
-    },
-    {
-      label: "Full Stack",
-      value: "fullstack",
-      icon: <FaReact className="mr-2" />,
-      cards: [
-        {
-          title: "Full Stack Application",
-          techStack: ["React", "Node.js", "MongoDB", "Express"],
-          description:
-            "Built a web application with a scalable architecture and implemented CRUD functionalities.",
-          image:
-            "https://images.unsplash.com/photo-1512486143232-d69f5d99f28c?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1950&q=80",
-          github: "https://github.com/your-profile/fullstack-app",
-          liveLink: "https://live-link.com/fullstack-app",
-        },
-      ],
-    },
-    {
-      label: "Frontend",
-      value: "Frontend",
-      icon: <FaBitcoin className="mr-2" />,
-      cards: [
-        {
-          title: "Summer of Bitcoin Contribution",
-          techStack: ["Bitcoin", "Rust", "Cryptography"],
-          description:
-            "Contributed to Bitcoin improvement proposals and worked on protocol enhancements.",
-          image:
-            "https://images.unsplash.com/photo-1620064916958-605375619af8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1493&q=80",
-          github: "https://github.com/your-profile/summer-of-bitcoin",
-          liveLink: "https://live-link.com/bitcoin-project",
-        },
-      ],
-    },
-    // {
-    //   label: 'Devops',
-    //   value: 'Devops',
-    //   icon: <FaBitcoin className="mr-2" />,
-    //   cards: [
-    //     {
-    //       title: 'Summer of Bitcoin Contribution',
-    //       techStack: ['Bitcoin', 'Rust', 'Cryptography'],
-    //       description: 'Contributed to Bitcoin improvement proposals and worked on protocol enhancements.',
-    //       image: 'https://images.unsplash.com/photo-1620064916958-605375619af8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1493&q=80',
-    //       github: 'https://github.com/your-profile/summer-of-bitcoin',
-    //       liveLink: 'https://live-link.com/bitcoin-project',
-    //     },
-    //   ],
-    // },
-    // {
-    //   label: 'Mini projects',
-    //   value: 'Mini Projects',
-    //   icon: <FaBitcoin className="mr-2" />,
-    //   cards: [
-    //     {
-    //       title: 'Summer of Bitcoin Contribution',
-    //       techStack: ['Bitcoin', 'Rust', 'Cryptography'],
-    //       description: 'Contributed to Bitcoin improvement proposals and worked on protocol enhancements.',
-    //       image: 'https://images.unsplash.com/photo-1620064916958-605375619af8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1493&q=80',
-    //       github: 'https://github.com/your-profile/summer-of-bitcoin',
-    //       liveLink: 'https://live-link.com/bitcoin-project',
-    //     },
-    //   ],
-    // },
-    {
-      label: "Tools",
-      value: "Tools",
-      icon: <FaBitcoin className="mr-2" />,
-      cards: [
-        {
-          title: "Summer of Bitcoin Contribution",
-          techStack: ["Bitcoin", "Rust", "Cryptography"],
-          description:
-            "Contributed to Bitcoin improvement proposals and worked on protocol enhancements.",
-          image:
-            "https://images.unsplash.com/photo-1620064916958-605375619af8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1493&q=80",
-          github: "https://github.com/your-profile/summer-of-bitcoin",
-          liveLink: "https://live-link.com/bitcoin-project",
-        },
-      ],
-    },
-    {
-      label: "Backend",
-      value: "Backend",
-      icon: <FaBitcoin className="mr-2" />,
-      cards: [
-        {
-          title: "Summer of Bitcoin Contribution",
-          techStack: ["Bitcoin", "Rust", "Cryptography"],
-          description:
-            "Contributed to Bitcoin improvement proposals and worked on protocol enhancements.",
-          image:
-            "https://images.unsplash.com/photo-1620064916958-605375619af8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1493&q=80",
-          github: "https://github.com/your-profile/summer-of-bitcoin",
-          liveLink: "https://live-link.com/bitcoin-project",
-        },
-        {
-          title: "Summer of Bitcoin Contribution",
-          techStack: ["Bitcoin", "Rust", "Cryptography"],
-          description:
-            "Contributed to Bitcoin improvement proposals and worked on protocol enhancements.",
-          image:
-            "https://images.unsplash.com/photo-1620064916958-605375619af8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1493&q=80",
-          github: "https://github.com/your-profile/summer-of-bitcoin",
-          liveLink: "https://live-link.com/bitcoin-project",
-        },
-        {
-          title: "Summer of Bitcoin Contribution",
-          techStack: ["Bitcoin", "Rust", "Cryptography"],
-          description:
-            "Contributed to Bitcoin improvement proposals and worked on protocol enhancements.",
-          image:
-            "https://images.unsplash.com/photo-1620064916958-605375619af8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1493&q=80",
-          github: "https://github.com/your-profile/summer-of-bitcoin",
-          liveLink: "https://live-link.com/bitcoin-project",
-        },
-        {
-          title: "Summer of Bitcoin Contribution",
-          techStack: ["Bitcoin", "Rust", "Cryptography"],
-          description:
-            "Contributed to Bitcoin improvement proposals and worked on protocol enhancements.",
-          image:
-            "https://images.unsplash.com/photo-1620064916958-605375619af8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1493&q=80",
-          github: "https://github.com/your-profile/summer-of-bitcoin",
-          liveLink: "https://live-link.com/bitcoin-project",
-        },
-      ],
+      label: "Developer Tooling",
+      value: "Real-Time Developer Tooling",
+      icon: <FaCode className="mr-2" />,
     },
   ];
 
+  const filteredProjects =
+    activeTab === "all"
+      ? projects
+      : projects.filter((p) => p.category === activeTab);
+
   return (
-    <div className="container mx-auto p-4 sm:p-6 w-[80vw] max-md:w-full flex flex-col justify-center items-center z-[10]">
+    <div className="container mx-auto p-4 sm:p-6 w-[84vw] max-md:w-full flex flex-col justify-center items-center z-[10]">
       {/* Tab Section */}
-      <div className="flex flex-wrap  space-x-2 sm:space-x-4 mb-6 justify-center p-2 px-2 sm:px-4 bg-zinc-900 rounded-lg items-center ">
-        {data.map((tab) => (
+      <div className="flex flex-wrap gap-2 sm:gap-3 mb-10 justify-center p-2 px-4 bg-zinc-900/80 backdrop-blur-md rounded-xl items-center border border-zinc-800/70">
+        {tabs.map((tab) => (
           <button
             key={tab.value}
             onClick={() => setActiveTab(tab.value)}
-            className={`py-2 px-3 sm:px-4 text-sm  rounded-[0.3rem] mb-2 flex items-center ${
+            className={`py-2 px-4 text-sm rounded-lg flex items-center transition-all duration-300 ${
               activeTab === tab.value
-                ? "bg-blue-600 text-white"
-                : "bg-gray-200 text-gray-800"
+                ? "bg-[#5046e6] text-white shadow-lg shadow-indigo-500/25"
+                : "bg-zinc-800/80 text-gray-300 hover:bg-zinc-700 hover:text-white"
             }`}
           >
             {tab.icon}
-            <span className="hidden sm:inline">{tab.label}</span>
+            <span>{tab.label}</span>
           </button>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-4 max-h-[700px] overflow-auto custom-scroll">
-        {data
-          .find((tab) => tab.value === activeTab)
-          ?.cards.map((card, index) => (
-            <div
-              key={index}
-              className="group bg-gray-100 hover:bg-gray-900 shadow-xl border-b-4 overflow-hidden hover:shadow-2xl transition-shadow duration-300 flex flex-col min-h-[370px] max-w-[340px]  rounded-[1rem] cursor-pointer relative"
-            >
-              {/* Image Section */}
-              <img
-                src={card.image}
-                alt={card.title}
-                className="w-full h-[50%] object-cover group-hover:scale-105 transition-all duration-500 "
-              />
-              {/* <div
-                className="absolute opacity-0 group-hover:opacity-60 inset-0 bg-gradient-to-b from-transparent to-zinc-950"
-                style={{ zIndex: 5 }}
-              ></div> */}
-
-              {/* Content Section */}
-              <div className="p-4 flex flex-col justify-between flex-1 z-[10]">
-                {/* Title */}
-                <h3 className="text-xl font-bold text-gray-800  z-10 group-hover:text-gray-100">
-                  {card.title}
-                </h3>
-
-                {/* Tech Stack */}
-                <div className="flex flex-wrap mb-4 z-10">
-                  {card.techStack.map((tech, idx) => (
-                    <span
-                      key={idx}
-                      className=" text-gray-800 py-2 px-3 rounded-[0.4rem] text-xs font-medium mr-2 mb-2 transition-colors duration-300 bg-blue-600 text-white"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <p className="text-gray-800 group-hover:text-gray-100 text-sm mb-4  z-[10]">
-                  {card.description.length > 100
-                    ? `${card.description.substring(0, 100)}...`
-                    : card.description}
-                </p>
-
-                {/* <img
-                  src={WaveFooter}
-                  alt="Wave Footer"
-                  className="absolute bottom-0 left-0 group-hover:opacity-100 opacity-0"
+      {/* Bento Project Cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 p-2 w-full">
+        {filteredProjects.map((project, idx) => {
+          const isExpanded = expandedProject === project.id;
+          return (
+            <BlurFade key={project.id} delay={0.1 + idx * 0.12} inView>
+              <div className="group bg-zinc-900/70 backdrop-blur-md border border-zinc-800/80 hover:border-indigo-500/40 shadow-xl overflow-hidden hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-500 flex flex-col rounded-2xl relative h-full">
+                <BorderBeam
+                  size={250}
+                  duration={12}
+                  delay={idx * 4}
+                  colorFrom="#5046e6"
+                  colorTo="#10b981"
                 />
-                <img
-                  src={Pro}
-                  alt="Wave Footer"
-                  className="absolute top-[50%] left-0 group-hover:opacity-100 opacity-0"
-                /> */}
 
-                {/* Links */}
-                <div className="group-hover:opacity-100 opacity-0 absolute top-4 right-4 flex flex-col space-y-4">
-                  <a
-                    href={card.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-zinc-900 hover:text-gray-900 transition-colors  bg-white p-2 rounded-[2rem]"
-                  >
-                    <FaGithub size={24} />
-                  </a>
-                  <a
-                    href={card.liveLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-zinc-900 hover:text-gray-900 transition-colors bg-white p-2 rounded-[2rem] "
-                  >
-                    <FaExternalLinkAlt size={24} />
-                  </a>
+                {/* Scale badge */}
+                <div className="absolute top-5 right-5 z-10">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+                    ✦ {project.scaleBadge}
+                  </span>
                 </div>
-                {/* <div className="flex  space-x-4 z-[10]">
-                  <a
-                    href={card.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-zinc-900 hover:text-gray-900 transition-colors  bg-white p-2 rounded-[2rem]"
+
+                {/* Gradient header */}
+                <div className="h-1.5 w-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500"></div>
+
+                <div className="p-6 sm:p-7 flex flex-col flex-1">
+                  <span className="font-mono text-xs text-zinc-500 mb-1">
+                    {project.category}
+                  </span>
+                  <h3 className="text-2xl font-bold text-white group-hover:text-indigo-300 transition-colors duration-300">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm text-indigo-300/85 font-medium mt-1">
+                    {project.tagline}
+                  </p>
+
+                  <p className="text-sm text-zinc-400 mt-4 leading-relaxed">
+                    {project.summary}
+                  </p>
+
+                  {/* Impact metrics */}
+                  <div className="grid grid-cols-3 gap-3 mt-5 p-3.5 bg-zinc-950/70 rounded-xl border border-zinc-800/70">
+                    {project.caseStudy.impact.map((metric) => (
+                      <div key={metric.label} className="text-center">
+                        <div className="font-mono text-base sm:text-lg font-bold text-emerald-400">
+                          {metric.value}
+                        </div>
+                        <div className="text-[11px] text-zinc-500 mt-0.5">
+                          {metric.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Tech Stack */}
+                  <div className="flex flex-wrap gap-1.5 mt-4">
+                    {project.techStack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-1 font-mono text-xs text-indigo-300 hover:bg-indigo-500/20 transition-colors duration-200"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Expand toggle */}
+                  <button
+                    onClick={() =>
+                      setExpandedProject(isExpanded ? null : project.id)
+                    }
+                    className="text-indigo-400 hover:text-indigo-300 text-sm font-semibold mt-5 self-start transition-colors duration-200"
                   >
-                    <FaGithub size={24} />
-                  </a>
-                  <a
-                    href={card.liveLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-zinc-900 hover:text-gray-900 transition-colors bg-white p-2 rounded-[2rem] "
+                    {isExpanded
+                      ? "← Hide Architecture"
+                      : "→ Inspect Architecture Case Study"}
+                  </button>
+
+                  {/* Expandable case study */}
+                  <div
+                    className={`transition-all duration-500 overflow-hidden ${
+                      isExpanded ? "max-h-[2000px] mt-4" : "max-h-0"
+                    }`}
                   >
-                    <FaExternalLinkAlt size={24} />
-                  </a>
-                </div> */}
+                    <div className="border-t border-zinc-800 pt-4 space-y-4">
+                      <div>
+                        <h4 className="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">
+                          🎯 Problem Statement
+                        </h4>
+                        <p className="text-sm text-zinc-400 leading-relaxed">
+                          {project.caseStudy.problem}
+                        </p>
+                      </div>
+                      <div>
+                        <h4 className="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">
+                          ⚙ Architecture &amp; Tech Choices
+                        </h4>
+                        <ul className="space-y-1.5">
+                          {project.caseStudy.architecture.map((point, i) => (
+                            <li
+                              key={i}
+                              className="flex items-start gap-2 text-sm text-zinc-400"
+                            >
+                              <span className="text-emerald-400 shrink-0">✓</span>
+                              {point}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <h4 className="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">
+                          🚀 Performance Optimizations
+                        </h4>
+                        <ul className="space-y-1.5">
+                          {project.caseStudy.optimizations.map((opt, i) => (
+                            <li
+                              key={i}
+                              className="flex items-start gap-2 text-sm text-zinc-400"
+                            >
+                              <span className="text-emerald-400 shrink-0">✓</span>
+                              {opt}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Links */}
+                  <div className="flex gap-3 mt-auto pt-4 border-t border-zinc-800/60">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-sm text-zinc-300 hover:text-white transition-colors bg-zinc-800 hover:bg-zinc-700 px-3.5 py-1.5 rounded-lg"
+                      >
+                        <FaExternalLinkAlt size={12} />
+                        Live Site
+                      </a>
+                    )}
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-sm text-zinc-300 hover:text-white transition-colors bg-zinc-800 hover:bg-zinc-700 px-3.5 py-1.5 rounded-lg"
+                      >
+                        <FaGithub size={14} />
+                        Source
+                      </a>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
+            </BlurFade>
+          );
+        })}
       </div>
     </div>
   );

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="yrh-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090b" />
+      <stop offset="100%" stop-color="#18181b" />
+    </linearGradient>
+    <linearGradient id="yrh-accent" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5046e6" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#yrh-bg)" stroke="url(#yrh-accent)" stroke-width="3" />
+  <path d="M15 20L22 33V44M29 20L22 33" stroke="#f4f4f5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M35 20V44M35 20H43.5C46.5 20 48.5 22 48.5 25C48.5 28 46.5 30 43.5 30H35M42 30L49 44" stroke="url(#yrh-accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="51" cy="14" r="3" fill="#10b981" />
+</svg>

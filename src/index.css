@@ -5,7 +5,7 @@
 body {
   margin: 0;
   background-color: #000000;  
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -13,39 +13,37 @@ body {
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+  font-family: 'JetBrains Mono', source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
 
 .custom-scroll {
-   /* Set height for the scrollable area */
-  overflow-y: scroll; /* Enable vertical scrolling */
+  overflow-y: scroll;
 }
 
-/* For WebKit browsers */
+/* WebKit scrollbar */
 .custom-scroll::-webkit-scrollbar {
-  width: 12px;
+  width: 8px;
 }
 
 .custom-scroll::-webkit-scrollbar-track {
-  background: #9900ff;
+  background: #18181b;
   border-radius: 10px;
 }
 
 .custom-scroll::-webkit-scrollbar-thumb {
-  background: #c300ff;
+  background: #3f3f46;
   border-radius: 10px;
 }
 
 .custom-scroll::-webkit-scrollbar-thumb:hover {
-  background: #0a0a0a;
+  background: #5046e6;
 }
 
-/* For Firefox */
+/* Firefox */
 .custom-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #414141 #000000;
-  border-radius: "10px";
+  scrollbar-color: #3f3f46 #18181b;
 }
 
 @layer base {
@@ -54,5 +52,27 @@ code {
   }
   .font-outline-4 {
     -webkit-text-stroke: 4px rgb(78, 78, 78);
+  }
+}
+
+/* Smooth section scroll-snap */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(80, 70, 230, 0.25);
+  color: #c7d2fe;
+}
+
+/* Print styles for /resume */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
   }
 }

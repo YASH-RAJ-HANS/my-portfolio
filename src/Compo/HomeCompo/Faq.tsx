@@ -1,111 +1,90 @@
 import React, { useState } from "react";
+import { PORTFOLIO_CONFIG } from "../../data/portfolio";
 
-interface FAQ {
-  question: string;
-  answer: string;
-}
-
-const faqData: FAQ[] = [
+const faqData = [
   {
-    question: "What is your background and experience?",
-    answer:
-      "I have a background in software development with expertise in full-stack development and significant contributions to open-source projects.",
+    question: "What is your current role and what systems do you build?",
+    answer: `I'm a ${PORTFOLIO_CONFIG.personal.shortRole}. I engineer low-latency Java/Spring Boot microservices and real-time WebSocket systems for multiplayer gaming platforms supporting 5M+ downloads. My work spans distributed caching (Redis), cloud-native CI/CD pipelines (AWS, Docker, Jenkins), and full-stack product delivery.`,
   },
   {
-    question: "What are the technologies you specialize in?",
+    question: "What technologies do you specialize in?",
     answer:
-      "I specialize in JavaScript, TypeScript, React, Node.js, and various backend frameworks like Flask and Spring Boot.",
+      "My core stack includes Java, Spring Boot, Python, TypeScript, and Node.js for backend services. I work extensively with Redis for distributed caching, WebSockets for real-time communication, Docker/AWS for cloud-native deployments, and React/Next.js for frontend delivery.",
   },
   {
-    question:
-      "Can you tell me about your contributions to open-source projects?",
+    question: "What achievements stand out in your career?",
     answer:
-      "I have contributed to Summer of Bitcoin and Snip Savvy projects, focusing on scalable solutions and innovative approaches.",
+      "Key highlights include: maintaining 99.9% uptime for live-ops at Octro Inc., driving a 40% horizontal scalability improvement through monolith-to-microservice migration, leading engineering at Neugence Technology for 1,000+ active users, solving 850+ LeetCode problems with 1800+ rating, and winning cash prizes at Rajasthan Police Hackathon (₹25K) and HackOverflow 4.0 (₹30K).",
   },
   {
-    question:
-      "What notable achievements have you made in hackathons or competitions?",
+    question: "How did you progress from Associate to MTS at Octro Inc.?",
     answer:
-      "I was the 2nd runner-up at HackOverflow 4.0 CU and Rajasthan Police Hackathon 1.0 in 2024.",
+      "I started as Associate Software Engineer in March 2025, rapidly shipped high-throughput backend services, PoC validations cutting iteration cycles by 30%, and enforced 85%+ test coverage via Spring Security/RBAC. This track record earned an internal promotion to Member of Technical Staff (MTS) by August 2025.",
   },
   {
-    question: "What are some key projects you have worked on?",
+    question: "Can you describe your leadership experience at Neugence Technology?",
     answer:
-      "Projects include a Speech-to-Speech AI chatbot, a text-to-audio AI model, and a nested file explorer with QR code functionality.",
+      "As Full Stack Developer (Lead), I architected and scaled the Acehub.ai upskilling platform supporting 1,000+ active users. I led engineering through complete product lifecycles, built a real-time Feed Management System with Redis Pub/Sub (driving 40% engagement increase), and established CI/CD pipelines via GitHub Actions with Razorpay payment integration.",
   },
   {
-    question: "What skills do you have in mobile and web app development?",
+    question: "How can I access your resume?",
     answer:
-      "I have skills in React Native for mobile apps, MERN stack for web apps, and modern UI/UX design principles.",
+      'You can view or download my resume by clicking the "Resume" button in the navigation bar, or by visiting the /resume path directly. It offers a print-friendly format you can save as PDF.',
   },
   {
-    question: "How can I access your CV or resume?",
-    answer:
-      'You can access my resume via the "Download CV" button in the Resume section on my portfolio.',
-  },
-  {
-    question: "What are your preferred tools for development and deployment?",
-    answer:
-      "I use Docker, AWS, Vercel, Redis, and D3.js, among other modern tools for efficient development and deployment.",
-  },
-  {
-    question: "How can I reach out to you for collaboration or queries?",
-    answer:
-      "You can reach me via email at your-email@example.com or through my Contact Me page.",
-  },
-  {
-    question: "Do you have any social profiles or community links to share?",
-    answer:
-      "Yes, you can find me on GitHub, YouTube, Instagram, Twitter, Buy Me a Coffee, and Discord.",
+    question: "How can I reach out to you?",
+    answer: `The best way is via email at ${PORTFOLIO_CONFIG.personal.email}. You can also connect on LinkedIn or check my GitHub and LeetCode profiles linked throughout the site.`,
   },
 ];
 
 const FAQ: React.FC = () => {
-  // const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
-
-  // const toggleExpand = (index: number) => {
-  //   setExpandedIndex(expandedIndex === index ? null : index);
-  // };
   const [expandedIndices, setExpandedIndices] = useState<number[]>([]);
-  
-    const toggleExpand = (index: number) => {
-      setExpandedIndices((prev) =>
-        prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]
-      );
-    };
+
+  const toggleExpand = (index: number) => {
+    setExpandedIndices((prev) =>
+      prev.includes(index)
+        ? prev.filter((i) => i !== index)
+        : [...prev, index]
+    );
+  };
 
   return (
     <div className="container mx-auto p-4 sm:p-6 md:p-8 w-[80vw] max-md:w-full">
-      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-8 text-center">
+      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 text-center">
         Frequently Asked Questions
       </h2>
-      <div className="space-y-4">
+      <p className="text-center text-zinc-400 text-sm mb-8">
+        Common questions about my engineering background and experience
+      </p>
+      <div className="space-y-3">
         {faqData.map((faq, index) => (
           <div
-          key={index}
-          onClick={() => toggleExpand(index)}
-          className={`border rounded-[0.7rem] p-4 md:p-6 shadow-sm hover:shadow-md cursor-pointer transition-all duration-700 transform hover:scale-[1.02] ${
-            expandedIndices.includes(index) ? 'bg-zinc-800/50' : ''
-          }`}
-        >
-          <div className="flex justify-between items-center">
-            <h3 className="text-lg sm:text-xl font-semibold">
-              {faq.question}
-            </h3>
-            <span className="text-2xl">
-              {expandedIndices.includes(index) ? '-' : '+'}
-            </span>
-          </div>
-          <div
-            className={`transition-all duration-300 overflow-hidden ${
-              expandedIndices.includes(index) ? 'max-h-[1000px]' : 'max-h-0'
+            key={index}
+            onClick={() => toggleExpand(index)}
+            className={`border rounded-2xl p-4 md:p-6 shadow-sm hover:shadow-md cursor-pointer transition-all duration-500 transform hover:scale-[1.01] ${
+              expandedIndices.includes(index)
+                ? "bg-zinc-800/50 border-indigo-500/30"
+                : "border-zinc-800 hover:border-zinc-700"
             }`}
           >
-            <p className="mt-2 text-sm sm:text-base text-gray-300 pl-6">
-              {}{faq.answer}
-            </p>
+            <div className="flex justify-between items-center gap-4">
+              <h3 className="text-base sm:text-lg font-semibold text-zinc-200">
+                {faq.question}
+              </h3>
+              <span className="text-2xl text-zinc-500 shrink-0">
+                {expandedIndices.includes(index) ? "−" : "+"}
+              </span>
+            </div>
+            <div
+              className={`transition-all duration-500 overflow-hidden ${
+                expandedIndices.includes(index) ? "max-h-[1000px]" : "max-h-0"
+              }`}
+            >
+              <p className="mt-3 text-sm sm:text-base text-gray-400 pl-2 leading-relaxed">
+                {faq.answer}
+              </p>
+            </div>
           </div>
-        </div>
         ))}
       </div>
     </div>
